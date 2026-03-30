@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAT 2026 — Complete Preparation Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1814;
+    --ink2: #3d3930;
+    --ink3: #6b6560;
+    --paper: #faf8f4;
+    --paper2: #f2efe9;
+    --paper3: #e8e4db;
+    --accent: #c0392b;
+    --accent2: #8b1a1a;
+    --gold: #b5860d;
+    --gold2: #f0c850;
+    --teal: #0f6e56;
+    --teal2: #1d9e75;
+    --blue: #185fa5;
+    --blue2: #378add;
+    --border: rgba(26,24,20,0.12);
+    --border2: rgba(26,24,20,0.22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  /* ===== HEADER ===== */
+  .cover {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 80px 48px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 420px; height: 420px;
+    border: 2px solid rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: 10%;
+    width: 280px; height: 280px;
+    border: 1.5px solid rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .cover-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--gold2);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .cover-tag::before { content: ''; display: block; width: 28px; height: 1.5px; background: var(--gold2); }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .cover h1 span { color: var(--gold2); }
+  .cover-sub {
+    font-size: 18px;
+    color: rgba(250,248,244,0.65);
+    font-weight: 300;
+    font-style: italic;
+    max-width: 520px;
+    margin-bottom: 40px;
+  }
+  .cover-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    position: relative; z-index: 1;
+  }
+  .cover-stat {
+    background: rgba(255,255,255,0.07);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 14px 20px;
+  }
+  .cover-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--gold2);
+    display: block;
+  }
+  .cover-stat .lbl {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.08em;
+  }
+
+  /* ===== TOC ===== */
+  .toc-wrap {
+    background: var(--ink2);
+    padding: 40px 48px;
+  }
+  .toc-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 4px 32px;
+  }
+  .toc-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 0;
+    border-bottom: 0.5px solid rgba(255,255,255,0.07);
+    text-decoration: none;
+    color: rgba(250,248,244,0.7);
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  .toc-item:hover { color: var(--gold2); }
+  .toc-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    min-width: 20px;
+  }
+
+  /* ===== LAYOUT ===== */
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+  @media (max-width: 640px) {
+    .page { padding: 0 20px; }
+    .cover { padding: 48px 20px 40px; }
+    .toc-wrap { padding: 32px 20px; }
+  }
+
+  /* ===== SECTIONS ===== */
+  .section {
+    padding: 64px 0 48px;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before { content: ''; display: block; width: 20px; height: 1.5px; background: var(--accent); }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 28px;
+    letter-spacing: -0.01em;
+  }
+
+  .lead {
+    font-size: 18.5px;
+    color: var(--ink2);
+    font-style: italic;
+    font-weight: 300;
+    max-width: 680px;
+    margin-bottom: 32px;
+    border-left: 3px solid var(--gold);
+    padding-left: 20px;
+  }
+
+  p { color: var(--ink2); margin-bottom: 16px; max-width: 700px; }
+  p:last-child { margin-bottom: 0; }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 32px 0 12px;
+  }
+  h4 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 20px 0 8px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ===== INFO BOXES ===== */
+  .box {
+    background: var(--paper2);
+    border: 0.5px solid var(--border2);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 24px 0;
+  }
+  .box-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--ink3);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .box.accent {
+    background: #fef9ec;
+    border-color: var(--gold);
+    border-left: 3px solid var(--gold);
+  }
+  .box.danger {
+    background: #fdf2f2;
+    border-color: var(--accent);
+    border-left: 3px solid var(--accent);
+  }
+  .box.success {
+    background: #f0faf6;
+    border-color: var(--teal2);
+    border-left: 3px solid var(--teal2);
+  }
+  .box.info {
+    background: #f0f5fb;
+    border-color: var(--blue2);
+    border-left: 3px solid var(--blue2);
+  }
+
+  /* ===== TABLES ===== */
+  .table-wrap { overflow-x: auto; margin: 24px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  th {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 500;
+  }
+  td {
+    padding: 12px 16px;
+    border-bottom: 0.5px solid var(--border);
+    color: var(--ink2);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: var(--paper2); }
+  tr:last-child td { border-bottom: none; }
+
+  /* ===== LISTS ===== */
+  ul, ol {
+    padding-left: 0;
+    list-style: none;
+    margin: 12px 0 20px;
+  }
+  li {
+    padding: 6px 0 6px 24px;
+    position: relative;
+    color: var(--ink2);
+    font-size: 16px;
+    line-height: 1.65;
+    max-width: 700px;
+  }
+  ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 400;
+  }
+  ol { counter-reset: ol-counter; }
+  ol li { counter-increment: ol-counter; }
+  ol li::before {
+    content: counter(ol-counter) '.';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    top: 7px;
+  }
+
+  /* ===== TAGS ===== */
+  .tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .tag-b { background: #eaf3de; color: #3B6D11; }
+  .tag-i { background: #faeeda; color: #633806; }
+  .tag-a { background: #fcebeb; color: #791F1F; }
+
+  /* ===== CARDS ===== */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .card {
+    background: var(--paper);
+    border: 0.5px solid var(--border2);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .card-icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .card-desc {
+    font-size: 13.5px;
+    color: var(--ink3);
+    line-height: 1.5;
+  }
+
+  /* ===== PHASE BLOCKS ===== */
+  .phase {
+    border-left: 3px solid var(--border2);
+    padding-left: 24px;
+    margin: 28px 0;
+    position: relative;
+  }
+  .phase::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 4px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--accent);
+  }
+  .phase.gold { border-color: var(--gold); }
+  .phase.gold::before { border-color: var(--gold); }
+  .phase.teal { border-color: var(--teal2); }
+  .phase.teal::before { border-color: var(--teal2); }
+  .phase.blue { border-color: var(--blue); }
+  .phase.blue::before { border-color: var(--blue); }
+  .phase-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .phase.gold .phase-label { color: var(--gold); }
+  .phase.teal .phase-label { color: var(--teal2); }
+  .phase.blue .phase-label { color: var(--blue); }
+  .phase.red .phase-label { color: var(--accent); }
+  .phase.red { border-color: var(--accent); }
+  .phase.red::before { border-color: var(--accent); }
+  .phase-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+
+  /* ===== TIMETABLE ===== */
+  .tt-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 14.5px;
+  }
+  .tt-time {
+    min-width: 110px;
+    padding: 10px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink3);
+    border-right: 0.5px solid var(--border);
+    display: flex; align-items: center;
+  }
+  .tt-act {
+    padding: 10px 16px;
+    color: var(--ink2);
+    flex: 1;
+    display: flex; align-items: center;
+  }
+  .tt-act.qa { border-left: 2.5px solid var(--blue2); }
+  .tt-act.varc { border-left: 2.5px solid var(--teal2); }
+  .tt-act.dilr { border-left: 2.5px solid var(--gold); }
+  .tt-act.break { border-left: 2.5px solid var(--border2); background: var(--paper2); color: var(--ink3); font-style: italic; }
+  .tt-act.mock { border-left: 2.5px solid var(--accent); }
+  .tt-head {
+    background: var(--paper2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    padding: 8px 14px;
+    border-bottom: 0.5px solid var(--border2);
+  }
+
+  /* ===== PERCENTILE TABLE ===== */
+  .pct-bar-wrap { display: flex; align-items: center; gap: 10px; }
+  .pct-bar { height: 6px; border-radius: 3px; min-width: 10px; }
+
+  /* ===== MISTAKE CARDS ===== */
+  .mistake {
+    display: flex;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 0.5px solid var(--border);
+    align-items: flex-start;
+  }
+  .mistake:last-child { border-bottom: none; }
+  .mistake-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--paper3);
+    line-height: 1;
+    min-width: 40px;
+    text-align: center;
+    padding-top: 2px;
+  }
+  .mistake-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .mistake-desc { font-size: 14px; color: var(--ink3); line-height: 1.55; }
+
+  /* ===== DAY PLAN ===== */
+  .day-card {
+    background: var(--paper);
+    border: 0.5px solid var(--border2);
+    border-radius: 8px;
+    padding: 0;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .day-header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .day-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold2);
+    min-width: 60px;
+  }
+  .day-focus { font-size: 14px; color: rgba(255,255,255,0.85); }
+  .day-body { padding: 14px 18px; }
+  .day-body li { font-size: 14px; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    padding: 32px 48px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-align: center;
+    letter-spacing: 0.08em;
+  }
+
+  /* ===== PRINT STYLES ===== */
+  @media print {
+    .cover { background: #111; }
+    body { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== COVER ===== -->
+<div class="cover">
+  <div class="cover-tag">Complete Preparation Guide</div>
+  <h1>CAT <span>2026</span><br>From Zero<br>to IIM.</h1>
+  <p class="cover-sub">An 8-month, step-by-step roadmap for beginners — written like a mentor talking to you, not a textbook talking at you.</p>
+  <div class="cover-stats">
+    <div class="cover-stat"><span class="num">8</span><span class="lbl">Months of Preparation</span></div>
+    <div class="cover-stat"><span class="num">3</span><span class="lbl">Sections to Master</span></div>
+    <div class="cover-stat"><span class="num">66</span><span class="lbl">Questions, 120 Minutes</span></div>
+    <div class="cover-stat"><span class="num">99%ile</span><span class="lbl">IIM Ahmedabad Cutoff</span></div>
+    <div class="cover-stat"><span class="num">Nov 29</span><span class="lbl">CAT 2026 (Expected)</span></div>
+  </div>
+</div>
+
+<!-- ===== TABLE OF CONTENTS ===== -->
+<div class="toc-wrap">
+  <div class="toc-title">Contents</div>
+  <div class="toc-grid">
+    <a class="toc-item" href="#s1"><span class="toc-num">01</span> Exam Overview</a>
+    <a class="toc-item" href="#s2"><span class="toc-num">02</span> Syllabus Breakdown</a>
+    <a class="toc-item" href="#s3"><span class="toc-num">03</span> 8-Month Study Plan</a>
+    <a class="toc-item" href="#s4"><span class="toc-num">04</span> Daily Timetables</a>
+    <a class="toc-item" href="#s5"><span class="toc-num">05</span> Section-wise Strategy</a>
+    <a class="toc-item" href="#s6"><span class="toc-num">06</span> Resources</a>
+    <a class="toc-item" href="#s7"><span class="toc-num">07</span> Mock Test Strategy</a>
+    <a class="toc-item" href="#s8"><span class="toc-num">08</span> Revision Strategy</a>
+    <a class="toc-item" href="#s9"><span class="toc-num">09</span> Mistakes to Avoid</a>
+    <a class="toc-item" href="#s10"><span class="toc-num">10</span> Score Targets</a>
+    <a class="toc-item" href="#s11"><span class="toc-num">11</span> Motivation System</a>
+    <a class="toc-item" href="#s12"><span class="toc-num">12</span> First 14-Day Plan</a>
+  </div>
+</div>
+
+<!-- ===== SECTION 1: EXAM OVERVIEW ===== -->
+<div class="page">
+<div class="section" id="s1">
+  <div class="section-label">Section 01</div>
+  <h2 class="section-title">What is CAT — and Why Does It Matter?</h2>
+  <p class="lead">CAT is not just an exam. It is the single most important 2-hour window that can change the trajectory of your career.</p>
+
+  <p>The <strong>Common Admission Test (CAT)</strong> is India's premier MBA entrance examination, conducted by the IIMs on a rotational basis every year. It is the gateway to over 1,200 business schools across India, including all 20 IIMs, FMS Delhi, MDI Gurgaon, SPJIMR, IITs, and hundreds of other top programs.</p>
+
+  <p>Why does it matter so much? Because a degree from an IIM or a top B-school can take you from a 6 LPA job to a 30–70+ LPA placement — in just 2 years. For an ambitious 22-year-old, that is a life-altering return on 8 months of focused preparation.</p>
+
+  <p>CAT is conducted as a <strong>computer-based test</strong> once a year, typically on the last Sunday of November. Scores are accepted by over 1,200 institutes. The entire test is just 2 hours long — but those 2 hours require months of smart preparation.</p>
+
+  <h3>Latest Exam Pattern (CAT 2025 / Expected 2026)</h3>
+
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Section</th>
+        <th>Full Name</th>
+        <th>Questions</th>
+        <th>Time Limit</th>
+        <th>MCQ</th>
+        <th>TITA</th>
+      </tr>
+      <tr>
+        <td><strong>VARC</strong></td>
+        <td>Verbal Ability & Reading Comprehension</td>
+        <td>24</td>
+        <td>40 min</td>
+        <td>~16</td>
+        <td>~8</td>
+      </tr>
+      <tr>
+        <td><strong>DILR</strong></td>
+        <td>Data Interpretation & Logical Reasoning</td>
+        <td>20</td>
+        <td>40 min</td>
+        <td>~14</td>
+        <td>~6</td>
+      </tr>
+      <tr>
+        <td><strong>QA</strong></td>
+        <td>Quantitative Aptitude</td>
+        <td>22</td>
+        <td>40 min</td>
+        <td>~14</td>
+        <td>~8</td>
+      </tr>
+      <tr>
+        <td><strong>Total</strong></td>
+        <td>—</td>
+        <td><strong>66</strong></td>
+        <td><strong>120 min</strong></td>
+        <td>~44</td>
+        <td>~22</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="box accent">
+    <div class="box-title">Marking Scheme</div>
+    <ul>
+      <li><strong>MCQ correct answer:</strong> +3 marks</li>
+      <li><strong>MCQ wrong answer:</strong> −1 mark (negative marking)</li>
+      <li><strong>TITA (Type In The Answer):</strong> +3 for correct, <em>zero penalty</em> for wrong</li>
+      <li><strong>Unattempted:</strong> 0 marks</li>
+    </ul>
+    <p style="margin-top:10px;font-size:14px;color:#633806;">Strategy insight: Always attempt TITA questions — you have nothing to lose. Be selective with MCQs.</p>
+  </div>
+
+  <div class="box info">
+    <div class="box-title">Key Rules</div>
+    <ul>
+      <li>Sections are <strong>timed separately</strong> — you cannot move between sections</li>
+      <li>You can switch between questions within a section</li>
+      <li>A scientific on-screen calculator is provided for QA and DI</li>
+      <li>Scaled scores (not raw scores) are used for percentile calculation</li>
+      <li>CAT score is valid for one year — for the next admissions cycle only</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== SECTION 2: SYLLABUS ===== -->
+<div class="section" id="s2">
+  <div class="section-label">Section 02</div>
+  <h2 class="section-title">Complete Syllabus — All 3 Sections</h2>
+  <p class="lead">There is no official CAT syllabus published by the IIMs. But after analysing 15+ years of papers, here is exactly what you need to know.</p>
+
+  <h3>Section A — VARC (Verbal Ability & Reading Comprehension)</h3>
+  <p>VARC is 24 questions in 40 minutes. Roughly 16–18 questions come from RC (Reading Comprehension) and 6–8 from VA (Verbal Ability). This is the section where most non-English-medium students struggle and most English-medium students over-rely on instinct.</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Topic</th><th>Type</th><th>Level</th><th>Expected Qs</th></tr>
+      <tr><td>Reading Comprehension (4–5 passages)</td><td>RC</td><td><span class="tag tag-b">Beginner</span></td><td>16–18</td></tr>
+      <tr><td>Para-Jumbles (PARA-JUMP)</td><td>VA</td><td><span class="tag tag-i">Intermediate</span></td><td>2–3</td></tr>
+      <tr><td>Para-Summary / Best Title</td><td>VA</td><td><span class="tag tag-i">Intermediate</span></td><td>2–3</td></tr>
+      <tr><td>Odd Sentence Out</td><td>VA</td><td><span class="tag tag-i">Intermediate</span></td><td>2–3</td></tr>
+      <tr><td>Sentence Completion / FIJ</td><td>VA</td><td><span class="tag tag-a">Advanced</span></td><td>0–1</td></tr>
+    </table>
+  </div>
+
+  <div class="box success">
+    <div class="box-title">RC — Topic Types You Will See</div>
+    <ul>
+      <li>Philosophy & Ethics (very common)</li>
+      <li>Science & Technology</li>
+      <li>Economics & Business</li>
+      <li>History, Culture & Art</li>
+      <li>Literature & Language</li>
+      <li>Environment & Society</li>
+    </ul>
+    <p style="font-size:14px;color:#085041;margin-top:10px;">RC passages are 500–600 words. Questions test inference, tone, author's view, and vocabulary-in-context.</p>
+  </div>
+
+  <h3>Section B — DILR (Data Interpretation & Logical Reasoning)</h3>
+  <p>DILR has 20 questions in 40 minutes, organised as 4–5 "sets" of 4–5 questions each. This is a set-based section — you either crack the set or you don't. Choosing the right set to attempt is as important as solving it.</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Topic</th><th>Sub-type</th><th>Level</th></tr>
+      <tr><td>Tables</td><td>DI</td><td><span class="tag tag-b">Beginner</span></td></tr>
+      <tr><td>Bar Charts</td><td>DI</td><td><span class="tag tag-b">Beginner</span></td></tr>
+      <tr><td>Line Charts</td><td>DI</td><td><span class="tag tag-b">Beginner</span></td></tr>
+      <tr><td>Pie Charts</td><td>DI</td><td><span class="tag tag-b">Beginner</span></td></tr>
+      <tr><td>Caselet / Text-based DI</td><td>DI</td><td><span class="tag tag-i">Intermediate</span></td></tr>
+      <tr><td>Seating Arrangement</td><td>LR</td><td><span class="tag tag-b">Beginner</span></td></tr>
+      <tr><td>Blood Relations</td><td>LR</td><td><span class="tag tag-b">Beginner</span></td></tr>
+      <tr><td>Puzzles (Order/Rank/Scheduling)</td><td>LR</td><td><span class="tag tag-i">Intermediate</span></td></tr>
+      <tr><td>Grid / Network Problems</td><td>LR</td><td><span class="tag tag-i">Intermediate</span></td></tr>
+      <tr><td>Games & Tournaments</td><td>LR</td><td><span class="tag tag-a">Advanced</span></td></tr>
+      <tr><td>Venn Diagrams</td><td>LR</td><td><span class="tag tag-i">Intermediate</span></td></tr>
+      <tr><td>Complex Mixed Sets</td><td>Both</td><td><span class="tag tag-a">Advanced</span></td></tr>
+    </table>
+  </div>
+
+  <h3>Section C — QA (Quantitative Aptitude)</h3>
+  <p>QA has 22 questions in 40 minutes. It covers standard Class 10–12 Mathematics. The IIM way of asking is tricky — concepts are simple, but application is clever.</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Topic</th><th>Level</th><th>Expected Qs</th></tr>
+      <tr><td>Arithmetic: Percentages, Ratios, Profit & Loss, SI/CI</td><td><span class="tag tag-b">Beginner</span></td><td>4–6</td></tr>
+      <tr><td>Arithmetic: Time-Speed-Distance, Time & Work</td><td><span class="tag tag-b">Beginner</span></td><td>2–4</td></tr>
+      <tr><td>Number System: LCM, HCF, Divisibility, Remainders</td><td><span class="tag tag-i">Intermediate</span></td><td>2–3</td></tr>
+      <tr><td>Algebra: Linear & Quadratic Equations</td><td><span class="tag tag-b">Beginner</span></td><td>2–3</td></tr>
+      <tr><td>Algebra: Functions, Inequalities, Logarithms</td><td><span class="tag tag-i">Intermediate</span></td><td>2–3</td></tr>
+      <tr><td>Geometry: Triangles, Circles, Polygons</td><td><span class="tag tag-i">Intermediate</span></td><td>2–3</td></tr>
+      <tr><td>Mensuration: 2D & 3D shapes</td><td><span class="tag tag-i">Intermediate</span></td><td>1–2</td></tr>
+      <tr><td>Permutation & Combination</td><td><span class="tag tag-a">Advanced</span></td><td>1–2</td></tr>
+      <tr><td>Probability</td><td><span class="tag tag-a">Advanced</span></td><td>1–2</td></tr>
+      <tr><td>Set Theory</td><td><span class="tag tag-i">Intermediate</span></td><td>1</td></tr>
+      <tr><td>Coordinate Geometry</td><td><span class="tag tag-a">Advanced</span></td><td>0–1</td></tr>
+      <tr><td>Progressions (AP, GP)</td><td><span class="tag tag-i">Intermediate</span></td><td>1–2</td></tr>
+    </table>
+  </div>
+
+  <div class="box accent">
+    <div class="box-title">Smart Prioritisation for Beginners</div>
+    <p style="font-size:14.5px;color:#4a2e00;">Arithmetic (Percentages, TSD, Time & Work) + Algebra (Linear Equations) + Geometry basics = <strong>50–60% of QA marks</strong>. Master these first before touching P&C or Probability.</p>
+  </div>
+</div>
+
+<!-- ===== SECTION 3: 8-MONTH STUDY PLAN ===== -->
+<div class="section" id="s3">
+  <div class="section-label">Section 03</div>
+  <h2 class="section-title">Your 8-Month Roadmap — March to November 2026</h2>
+  <p class="lead">Think of this as three phases — Build the Foundation, Sharpen the Blade, and Fight the Battle. Each phase has a different goal.</p>
+
+  <div class="card-grid" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="card">
+      <span class="card-icon">🏗️</span>
+      <div class="card-name">Phase 1 — Foundation</div>
+      <div class="card-desc">March – June (4 months)<br>Learn concepts. Build habits. No mocks yet.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">⚔️</span>
+      <div class="card-name">Phase 2 — Practice</div>
+      <div class="card-desc">July – September (3 months)<br>Topic tests, sectional mocks, speed drills.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🎯</span>
+      <div class="card-name">Phase 3 — Mock & Revise</div>
+      <div class="card-desc">October – November (2 months)<br>Full mocks every week. Deep analysis. Revise.</div>
+    </div>
+  </div>
+
+  <h3>Month-by-Month Breakdown</h3>
+
+  <div class="phase gold">
+    <div class="phase-label">March 2026 — Month 1</div>
+    <div class="phase-title">Orientation & Arithmetic Foundation</div>
+    <ul>
+      <li>Attempt 1 free CAT mock to see where you stand (don't panic — this is just a baseline)</li>
+      <li>QA: Percentages, Ratios & Proportions, Averages, Profit & Loss</li>
+      <li>VARC: Start reading 1 editorial per day (The Hindu, The Economist app)</li>
+      <li>DILR: Basic DI — Tables, Bar Charts, Pie Charts (2–3 sets per day)</li>
+      <li>Goal: Solve 15–20 QA problems/day, read 1 passage/day, 1 DI set/day</li>
+    </ul>
+  </div>
+
+  <div class="phase gold">
+    <div class="phase-label">April 2026 — Month 2</div>
+    <div class="phase-title">Arithmetic Completion + Algebra Basics</div>
+    <ul>
+      <li>QA: TSD (Time-Speed-Distance), Time & Work, SI/CI, Pipes & Cisterns, Mixtures</li>
+      <li>QA: Start Linear & Quadratic Equations, Basic Number System</li>
+      <li>VARC: Para-jumbles practice (10/day). RC passages (2/day)</li>
+      <li>DILR: Line charts, seating arrangements (basic). 2 sets/day</li>
+      <li>Weekly revision: Revise all March topics every Sunday</li>
+    </ul>
+  </div>
+
+  <div class="phase gold">
+    <div class="phase-label">May 2026 — Month 3</div>
+    <div class="phase-title">Geometry + Number System + DILR Ramp-Up</div>
+    <ul>
+      <li>QA: Geometry (triangles, circles, quadrilaterals), Mensuration</li>
+      <li>QA: Number System (LCM, HCF, Divisibility, Remainders, Cyclicity)</li>
+      <li>VARC: Para-Summary, Odd Sentence Out — 15–20 questions/day</li>
+      <li>DILR: Blood relations, basic puzzles, scheduling problems</li>
+      <li>Take your first <em>sectional</em> mock test (QA only)</li>
+    </ul>
+  </div>
+
+  <div class="phase gold">
+    <div class="phase-label">June 2026 — Month 4</div>
+    <div class="phase-title">Algebra Advanced + Logs + Sets + LR Deepening</div>
+    <ul>
+      <li>QA: Functions, Inequalities, Logarithms, Progressions (AP/GP), Set Theory</li>
+      <li>VARC: Increase RC to 3 passages/day. Focus on inference-based questions</li>
+      <li>DILR: Network/grid problems, complex seating, games & tournaments</li>
+      <li>Take sectional mocks for all 3 sections by end of June</li>
+      <li>Phase 1 complete. Do a comprehensive self-review this month</li>
+    </ul>
+  </div>
+
+  <div class="phase teal">
+    <div class="phase-label">July 2026 — Month 5</div>
+    <div class="phase-title">Advanced QA + Full DILR Practice</div>
+    <ul>
+      <li>QA: P&C, Probability, Coordinate Geometry</li>
+      <li>DILR: Practice 4–5 complete DILR sets daily from PYQs (2020–2024)</li>
+      <li>VARC: 4 RC passages/day, timed. Focus on accuracy first, speed second</li>
+      <li>Start your <strong>Error Log</strong> — note every mistake and why you made it</li>
+      <li>Speed drill: QA — 15 problems in 20 minutes, every day</li>
+    </ul>
+  </div>
+
+  <div class="phase teal">
+    <div class="phase-label">August 2026 — Month 6</div>
+    <div class="phase-title">Integration & Speed Building</div>
+    <ul>
+      <li>Mix topics instead of doing one at a time — simulate real exam conditions</li>
+      <li>Take 1 full-length mock per week (start here)</li>
+      <li>Analyse every mock for 2–3 hours after taking it</li>
+      <li>Work on your weakest topic (identify from June–July practice)</li>
+      <li>VARC: Start timed full VARC sections — 24 Qs in 40 min</li>
+    </ul>
+  </div>
+
+  <div class="phase teal">
+    <div class="phase-label">September 2026 — Month 7</div>
+    <div class="phase-title">Consolidation + 2 Mocks/Week</div>
+    <ul>
+      <li>2 full mocks per week. Analyse deeply. Track percentile trend</li>
+      <li>Revise all formulas and shortcuts — make your formula sheet</li>
+      <li>PYQ marathon: Solve all CAT papers from 2019–2024 for QA</li>
+      <li>DILR: Identify 2–3 "safe sets" you can always crack under time pressure</li>
+      <li>VARC: Work on reducing time per passage from 12 min to 9 min</li>
+    </ul>
+  </div>
+
+  <div class="phase red">
+    <div class="phase-label">October 2026 — Month 8</div>
+    <div class="phase-title">Mock Phase — Weekly Full Tests</div>
+    <ul>
+      <li>2 full-length mocks per week minimum. Some weeks, 3.</li>
+      <li>Stop learning new concepts. Only practice and revise.</li>
+      <li>Every mock = 3 hours of deep analysis after</li>
+      <li>Work on "exam temperament" — handling pressure, avoiding silly mistakes</li>
+      <li>Revisit your error log weekly</li>
+    </ul>
+  </div>
+
+  <div class="phase red">
+    <div class="phase-label">November 2026 — Final Month</div>
+    <div class="phase-title">Peak Performance + Exam Day Prep</div>
+    <ul>
+      <li>First 3 weeks: 3 mocks/week + deep analysis</li>
+      <li>Final week before exam: light revision only. No new mocks after Day −5.</li>
+      <li>Day −3: Visit exam centre, sort logistics</li>
+      <li>Day −2: Light revision of formulas. Sleep by 10 PM.</li>
+      <li>Day −1: Rest completely. Light walk. Good meal. Early sleep.</li>
+      <li>Exam Day: Eat well, be there 30 min early. Trust your preparation.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== SECTION 4: DAILY TIMETABLES ===== -->
+<div class="section" id="s4">
+  <div class="section-label">Section 04</div>
+  <h2 class="section-title">Daily Study Timetables — 3 Options</h2>
+  <p class="lead">Pick the plan that fits your life. Consistency beats intensity every single time.</p>
+
+  <h3>Option A — 2 Hours/Day (Working Professional or Busy Schedule)</h3>
+  <div style="border: 0.5px solid var(--border2); border-radius: 8px; overflow: hidden; margin: 16px 0;">
+    <div class="tt-head">Morning or Evening — 2 Hours</div>
+    <div class="tt-row"><div class="tt-time">0:00 – 0:15</div><div class="tt-act break">Warm-up — read one editorial or solve 5 mental math sums</div></div>
+    <div class="tt-row"><div class="tt-time">0:15 – 0:45</div><div class="tt-act qa">QA — concept study or practice (30 min)</div></div>
+    <div class="tt-row"><div class="tt-time">0:45 – 1:15</div><div class="tt-act varc">VARC — 1 RC passage (15 min) + 10 VA questions (15 min)</div></div>
+    <div class="tt-row"><div class="tt-time">1:15 – 2:00</div><div class="tt-act dilr">DILR — 1 full set (30 min) + 15 min review</div></div>
+  </div>
+  <p style="font-size:14px;color:var(--ink3);">At 2 hours/day, you need to be extremely focused and consistent. No skipping days. On weekends, try 3–4 hours to cover the gap.</p>
+
+  <h3>Option B — 4 Hours/Day (Most Students)</h3>
+  <div style="border: 0.5px solid var(--border2); border-radius: 8px; overflow: hidden; margin: 16px 0;">
+    <div class="tt-head">Split Session (Morning 2H + Evening 2H)</div>
+    <div class="tt-row"><div class="tt-time">6:00 – 6:10</div><div class="tt-act break">Mental math warm-up / reading</div></div>
+    <div class="tt-row"><div class="tt-time">6:10 – 7:10</div><div class="tt-act qa">QA — focused concept + 20 problems</div></div>
+    <div class="tt-row"><div class="tt-time">7:10 – 8:00</div><div class="tt-act varc">VARC — 2 RC passages + 10 VA questions</div></div>
+    <div class="tt-row"><div class="tt-time">— Break —</div><div class="tt-act break">College / work / personal time</div></div>
+    <div class="tt-row"><div class="tt-time">18:00 – 19:00</div><div class="tt-act dilr">DILR — 2 sets with full analysis</div></div>
+    <div class="tt-row"><div class="tt-time">19:00 – 20:00</div><div class="tt-act qa">QA revision / weak topic drill</div></div>
+  </div>
+
+  <h3>Option C — 6+ Hours/Day (Full-Time Aspirant)</h3>
+  <div style="border: 0.5px solid var(--border2); border-radius: 8px; overflow: hidden; margin: 16px 0;">
+    <div class="tt-head">Full Day Structure</div>
+    <div class="tt-row"><div class="tt-time">6:00 – 6:30</div><div class="tt-act break">Reading + 10 mental math problems</div></div>
+    <div class="tt-row"><div class="tt-time">6:30 – 8:30</div><div class="tt-act qa">QA — deep concept study + 30–40 problems</div></div>
+    <div class="tt-row"><div class="tt-time">8:30 – 9:00</div><div class="tt-act break">Breakfast break</div></div>
+    <div class="tt-row"><div class="tt-time">9:00 – 10:30</div><div class="tt-act varc">VARC — 3 RC passages + 15 VA questions</div></div>
+    <div class="tt-row"><div class="tt-time">10:30 – 12:30</div><div class="tt-act dilr">DILR — 4–5 sets with detailed analysis</div></div>
+    <div class="tt-row"><div class="tt-time">12:30 – 14:00</div><div class="tt-act break">Lunch + rest (mandatory)</div></div>
+    <div class="tt-row"><div class="tt-time">14:00 – 15:30</div><div class="tt-act qa">QA PYQ solving (Previous Year Questions)</div></div>
+    <div class="tt-row"><div class="tt-time">15:30 – 16:30</div><div class="tt-act varc">VARC — timed section drill</div></div>
+    <div class="tt-row"><div class="tt-time">16:30 – 17:00</div><div class="tt-act break">Break — walk, stretch, no screens</div></div>
+    <div class="tt-row"><div class="tt-time">17:00 – 18:30</div><div class="tt-act mock">Weekly mock / revision / error log review</div></div>
+  </div>
+
+  <div class="box danger">
+    <div class="box-title">Important — This Is Not Negotiable</div>
+    <p style="font-size:14.5px;">Your brain needs rest to consolidate learning. If you're studying 6+ hours, take <strong>one full rest day per week</strong> (usually Sunday after Phase 1). Studying 7 days a week without rest leads to burnout — and burnout is the #1 reason people fail CAT despite months of preparation.</p>
+  </div>
+</div>
+
+<!-- ===== SECTION 5: SECTION-WISE STRATEGY ===== -->
+<div class="section" id="s5">
+  <div class="section-label">Section 05</div>
+  <h2 class="section-title">How to Actually Crack Each Section</h2>
+  <p class="lead">Knowing what to study is half the game. Knowing how to study it is what separates 80%ile from 99%ile.</p>
+
+  <h3>QA Strategy — Quantitative Aptitude</h3>
+  <h4>Order to Study Topics</h4>
+  <ol>
+    <li>Arithmetic (Percentages → Ratios → Profit/Loss → TSD → Time & Work)</li>
+    <li>Number System (divisibility, LCM/HCF, remainders)</li>
+    <li>Algebra (Linear Equations → Quadratic → Functions → Inequalities → Logs)</li>
+    <li>Geometry (Lines → Triangles → Circles → Mensuration)</li>
+    <li>Progressions, Set Theory, P&C, Probability (in that order)</li>
+  </ol>
+  <h4>Smart Solving Techniques</h4>
+  <ul>
+    <li><strong>Approximation first:</strong> For most DI/arithmetic problems, approximate values to save 30–40 seconds per question</li>
+    <li><strong>Options elimination:</strong> Work backwards from answer choices — often faster than solving forward</li>
+    <li><strong>Plug-in numbers:</strong> For algebra questions, substitute simple numbers (1, 2, 0) to test options</li>
+    <li><strong>Know your tables:</strong> Squares up to 30, cubes up to 12, tables up to 20 — memorise these cold</li>
+    <li><strong>Skip strategy:</strong> Spend max 2.5 min per question. Mark, skip, return later</li>
+  </ul>
+  <h4>Common Mistakes</h4>
+  <ul>
+    <li>Spending 5+ minutes on one hard problem and losing 3 easier ones</li>
+    <li>Not practising enough (reading is not practice — solving is)</li>
+    <li>Skipping geometry — it's 2–3 questions every year</li>
+    <li>Ignoring TITA questions — zero penalty, always attempt</li>
+  </ul>
+
+  <div class="box success">
+    <div class="box-title">QA Time Management</div>
+    <p style="font-size:14.5px;">In 40 minutes for 22 questions — target 14–16 attempts. <strong>Don't try all 22.</strong> Identify 5–6 sitters (easy questions) in the first 5 minutes of the section. Do those first. Then mid-level questions. Leave the hard ones for the end.</p>
+  </div>
+
+  <h3>VARC Strategy — Verbal & Reading Comprehension</h3>
+  <h4>The Only VARC Truth That Matters</h4>
+  <p>VARC cannot be crammed. It is built over months through consistent reading. If you start reading today and read daily, your RC accuracy will improve by 15–25% in 3 months. There is no shortcut.</p>
+  <h4>RC Strategy</h4>
+  <ul>
+    <li>Read the passage actively — underline (mentally) the main idea of each paragraph</li>
+    <li>First question: always the "main idea" or "title" question — answer this first</li>
+    <li>For inference questions: the answer is always <em>implied</em>, never explicitly stated. Avoid extreme options.</li>
+    <li>Tone questions: identify if the author is positive/negative/neutral/critical. Then match.</li>
+    <li>Spend 7–8 min per RC passage (4–5 questions)</li>
+  </ul>
+  <h4>VA Strategy</h4>
+  <ul>
+    <li><strong>Para-jumbles:</strong> Find the opening sentence (introduces a new concept) and the closing one (conclusion or result). Build inward.</li>
+    <li><strong>Odd Sentence Out:</strong> Find the sentence that breaks logical flow or introduces an unrelated idea</li>
+    <li><strong>Para-summary:</strong> Always eliminate extreme/narrow/too-broad options. The correct summary = central idea, nothing more.</li>
+  </ul>
+  <h4>Reading List (Build This Habit)</h4>
+  <p>Read 30 min daily from: <em>The Hindu editorials</em>, <em>The Economist</em>, <em>Aeon</em>, <em>The Atlantic</em>, <em>Project Syndicate</em>. Focus on understanding the author's argument, not just vocabulary.</p>
+
+  <h3>DILR Strategy — Data Interpretation & Logical Reasoning</h3>
+  <h4>The Golden Rule: Set Selection</h4>
+  <p>You cannot attempt all 5 DILR sets in 40 minutes. You need to pick 3–4 and solve them well. The skill of "reading" a set in 2–3 minutes and deciding if it's worth solving is what separates toppers from average scorers.</p>
+  <h4>How to Approach a DILR Set</h4>
+  <ol>
+    <li>Spend 90 seconds scanning all sets at the start</li>
+    <li>Mark sets as: Easy (attempt first), Medium (attempt if time), Hard (skip)</li>
+    <li>Draw a table, matrix, or arrangement before solving — never attempt in your head</li>
+    <li>Read all questions in a set before starting — sometimes Q4 gives you info you need for Q1</li>
+    <li>If you're stuck at minute 8 and haven't cracked the setup, move on</li>
+  </ol>
+  <h4>Common Mistakes</h4>
+  <ul>
+    <li>Getting emotionally attached to a difficult set and wasting 15+ minutes on it</li>
+    <li>Skipping the "easy" DI sets because they look boring — these are your marks</li>
+    <li>Not drawing tables/grids — visual representation is mandatory for complex sets</li>
+  </ul>
+</div>
+
+<!-- ===== SECTION 6: RESOURCES ===== -->
+<div class="section" id="s6">
+  <div class="section-label">Section 06</div>
+  <h2 class="section-title">The Best Resources — Free & Paid</h2>
+  <p class="lead">You don't need to buy everything. Here is exactly what you need, in priority order.</p>
+
+  <h3>Books (One Book Per Section — That's Enough)</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Section</th><th>Recommended Book</th><th>Author</th><th>Why?</th></tr>
+      <tr><td>QA</td><td>Quantitative Aptitude for CAT</td><td>Arun Sharma (McGraw-Hill)</td><td>Best structured approach; LOD 1/2/3 difficulty levels</td></tr>
+      <tr><td>QA (alt)</td><td>How to Prepare for QA for CAT</td><td>Nishit Sinha</td><td>Cleaner explanations for beginners</td></tr>
+      <tr><td>VARC</td><td>How to Prepare for VARC</td><td>Arun Sharma & Meenakshi Upadhyay</td><td>Good RC framework + VA drills</td></tr>
+      <tr><td>DILR</td><td>How to Prepare for DILR</td><td>Arun Sharma</td><td>Best set variety, though some sets are dated</td></tr>
+      <tr><td>Overall</td><td>CAT Official Mocks (IIM website)</td><td>IIM</td><td>Free, most authentic — solve all 3 years available</td></tr>
+    </table>
+  </div>
+
+  <h3>YouTube Channels (Free — Excellent Quality)</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-name">2IIM CAT</div>
+      <div class="card-desc">Best for QA concept clarity. Rajesh Balasubramanian is exceptional. All concepts free.</div>
+    </div>
+    <div class="card">
+      <div class="card-name">Bodhee Prep</div>
+      <div class="card-desc">Excellent for VARC. Free RC passages with explanations. Highly recommended for VA.</div>
+    </div>
+    <div class="card">
+      <div class="card-name">iQuanta</div>
+      <div class="card-desc">Great for QA shortcuts and tricks. Active community on Facebook group (free discussions).</div>
+    </div>
+    <div class="card">
+      <div class="card-name">Cracku</div>
+      <div class="card-desc">Good for DILR walkthroughs and PYQ solutions. Free daily practice questions.</div>
+    </div>
+    <div class="card">
+      <div class="card-name">CAT King</div>
+      <div class="card-desc">Rajaraman Sir — excellent for DILR set explanations and strategy videos.</div>
+    </div>
+    <div class="card">
+      <div class="card-name">Inspiring CAT</div>
+      <div class="card-desc">Good for overall CAT strategy, study plans, and motivational content for consistency.</div>
+    </div>
+  </div>
+
+  <h3>Paid Mock Test Series (Worth Every Rupee)</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Platform</th><th>Price (approx)</th><th>Best For</th><th>Rating</th></tr>
+      <tr><td>IMS Learning</td><td>₹3,000–6,000</td><td>Most authentic mocks; closest to real CAT</td><td>⭐⭐⭐⭐⭐</td></tr>
+      <tr><td>TIME (T.I.M.E)</td><td>₹2,500–5,000</td><td>High volume; good analysis dashboard</td><td>⭐⭐⭐⭐</td></tr>
+      <tr><td>Career Launcher</td><td>₹2,000–4,000</td><td>Good for DILR variety and VARC practice</td><td>⭐⭐⭐⭐</td></tr>
+      <tr><td>2IIM Online CAT</td><td>₹2,000–3,500</td><td>Best QA-focused course; Rajesh sir's explanations</td><td>⭐⭐⭐⭐⭐</td></tr>
+      <tr><td>Cracku</td><td>₹1,500–3,000</td><td>Affordable; good PYQ practice + sectional tests</td><td>⭐⭐⭐⭐</td></tr>
+    </table>
+  </div>
+
+  <div class="box accent">
+    <div class="box-title">Free Resources You Must Use</div>
+    <ul>
+      <li><strong>IIM official mock:</strong> iimcat.ac.in releases 1–2 official practice tests free every year</li>
+      <li><strong>Cracku Free CAT Mocks:</strong> cracku.in — 5 free full mocks available</li>
+      <li><strong>PYQ PDFs:</strong> CAT 2017–2024 papers are freely available online — solve every single one</li>
+      <li><strong>Testfunda:</strong> Free sectional tests and topic-wise practice</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== SECTION 7: MOCK TEST STRATEGY ===== -->
+<div class="section" id="s7">
+  <div class="section-label">Section 07</div>
+  <h2 class="section-title">The Art of Taking (and Analysing) Mocks</h2>
+  <p class="lead">Taking mocks is not the strategy. Analysing them is.</p>
+
+  <h3>When to Start Full Mocks</h3>
+  <p>Start <strong>sectional mocks</strong> (one section at a time) from Month 4 (June). Start <strong>full-length mocks</strong> from Month 6 (August). Before that, taking full mocks is demoralising and counter-productive because you haven't learned all the concepts yet.</p>
+
+  <h3>Mock Schedule</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Period</th><th>Mock Frequency</th><th>Type</th></tr>
+      <tr><td>June 2026</td><td>1 sectional per section per week</td><td>QA, VARC, DILR separately</td></tr>
+      <tr><td>July 2026</td><td>2 sectional mocks/week</td><td>All sections + topic mocks</td></tr>
+      <tr><td>August 2026</td><td>1 full mock/week</td><td>Full CAT simulation</td></tr>
+      <tr><td>September 2026</td><td>2 full mocks/week</td><td>Full CAT + PYQ sets</td></tr>
+      <tr><td>October 2026</td><td>2–3 full mocks/week</td><td>Full mocks from top platforms</td></tr>
+      <tr><td>November 2026</td><td>3 mocks/week (till Day −5)</td><td>Full mocks + revision</td></tr>
+    </table>
+  </div>
+
+  <h3>How to Analyse a Mock (The 3-Hour Framework)</h3>
+  <p>Most students take a mock, check their score, feel sad or happy, and close the tab. That is the #1 waste of time in CAT prep. Here is the correct process:</p>
+
+  <div class="phase blue">
+    <div class="phase-label">Step 1 — Score Analysis (30 min)</div>
+    <div class="phase-title">Look at what happened</div>
+    <ul>
+      <li>Overall score and percentile (note in a tracker)</li>
+      <li>Section-wise scores and accuracy rates</li>
+      <li>How many correct / incorrect / unattempted per section</li>
+    </ul>
+  </div>
+
+  <div class="phase blue">
+    <div class="phase-label">Step 2 — Deep Review (90 min)</div>
+    <div class="phase-title">Understand why it happened</div>
+    <ul>
+      <li>Review every wrong answer — was it a knowledge gap, silly mistake, or time pressure error?</li>
+      <li>Review unattempted questions — were any of these actually easy? (If yes, work on confidence)</li>
+      <li>Calculate your "selection efficiency" — how often did you pick the right questions to attempt?</li>
+    </ul>
+  </div>
+
+  <div class="phase blue">
+    <div class="phase-label">Step 3 — Action Plan (30 min)</div>
+    <div class="phase-title">Decide what to fix</div>
+    <ul>
+      <li>List 1–2 specific topics to revise before the next mock</li>
+      <li>Note 1 tactical change to your approach (e.g., "spend less time in VARC, more in QA")</li>
+      <li>Add all wrong questions to your error log</li>
+    </ul>
+  </div>
+
+  <div class="box success">
+    <div class="box-title">The Golden Mock Rule</div>
+    <p style="font-size:14.5px;">Never take a mock without analysing the previous one first. Every unanalysed mock is a wasted opportunity. Quality of analysis &gt; quantity of mocks.</p>
+  </div>
+</div>
+
+<!-- ===== SECTION 8: REVISION STRATEGY ===== -->
+<div class="section" id="s8">
+  <div class="section-label">Section 08</div>
+  <h2 class="section-title">How to Revise — and Actually Remember</h2>
+  <p class="lead">The human brain forgets 80% of what it learns within 48 hours unless you actively revise it. Build a revision system from Day 1.</p>
+
+  <h3>The 3-Layer Revision System</h3>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-name">Daily (10 min)</div>
+      <div class="card-desc">Before starting the day's study, spend 10 minutes reviewing yesterday's key concepts and formulae. Flash cards or a formula sheet work perfectly here.</div>
+    </div>
+    <div class="card">
+      <div class="card-name">Weekly (1 hour — Sunday)</div>
+      <div class="card-desc">Every Sunday, revise the entire week's material. Solve 10–15 mixed problems from topics studied that week. Update your error log.</div>
+    </div>
+    <div class="card">
+      <div class="card-name">Monthly (2–3 hours)</div>
+      <div class="card-desc">End of every month, do a comprehensive revision of all topics from that month. Re-attempt questions you got wrong earlier.</div>
+    </div>
+  </div>
+
+  <h3>Your Formula Sheet — Build This From Day 1</h3>
+  <p>Maintain one running document (physical or Google Doc) with:</p>
+  <ul>
+    <li>All QA formulas (categorised by topic)</li>
+    <li>Key shortcuts and tricks that saved you time in practice</li>
+    <li>Common DILR frameworks (how to set up seating, scheduling, etc.)</li>
+    <li>VARC — "traps to avoid" (common wrong answer types in RC)</li>
+  </ul>
+  <p>By November, this sheet becomes your most valuable asset — 30 minutes of revision before the exam.</p>
+
+  <h3>Spaced Repetition for QA Formulas</h3>
+  <p>Use apps like <strong>Anki</strong> (free) to create digital flashcards for formulas. The app automatically shows you cards at optimal intervals. 10 minutes of Anki per day keeps your formulas sharp for months.</p>
+
+  <div class="box info">
+    <div class="box-title">Track Your Progress</div>
+    <p style="font-size:14.5px;">Maintain a simple Excel sheet with: Topics covered, Date completed, Self-rating (1–5), Date for first revision, Date for second revision. This prevents the common mistake of studying a topic once and never returning to it.</p>
+  </div>
+</div>
+
+<!-- ===== SECTION 9: MISTAKES ===== -->
+<div class="section" id="s9">
+  <div class="section-label">Section 09</div>
+  <h2 class="section-title">10 Mistakes That Will Sink Your CAT Prep</h2>
+  <p class="lead">Learn from other people's failures, not your own. These mistakes are made by almost every beginner.</p>
+
+  <div class="mistake">
+    <div class="mistake-num">01</div>
+    <div>
+      <div class="mistake-title">Starting with too many resources</div>
+      <div class="mistake-desc">Buying 5 books, subscribing to 3 coaching platforms, and watching 4 YouTube channels simultaneously creates confusion, not clarity. Pick one book per section and one mock series. Stick to it.</div>
+    </div>
+  </div>
+
+  <div class="mistake">
+    <div class="mistake-num">02</div>
+    <div>
+      <div class="mistake-title">Reading theory without solving problems</div>
+      <div class="mistake-desc">You can read a chapter on TSD in 30 minutes and feel like you've learned it. You haven't. You learn by solving 50+ problems on TSD. Always solve more than you read.</div>
+    </div>
+  </div>
+
+  <div class="mistake">
+    <div class="mistake-num">03</div>
+    <div>
+      <div class="mistake-title">Ignoring VARC until the last 2 months</div>
+      <div class="mistake-desc">VARC cannot be crammed. It requires months of reading to build comprehension speed and accuracy. Students who ignore VARC often can't break 70 percentile in it regardless of how hard they try in October.</div>
+    </div>
+  </div>
+
+  <div class="mistake">
+    <div class="mistake-num">04</div>
+    <div>
+      <div class="mistake-title">Taking mocks without analysing them</div>
+      <div class="mistake-desc">A mock you don't analyse is just a score with no lesson. If you take 40 mocks but don't analyse 30 of them, you've wasted enormous time and money.</div>
+    </div>
+  </div>
+
+  <div class="mistake">
+    <div class="mistake-num">05</div>
+    <div>
+      <div class="mistake-title">Aiming for 100% accuracy instead of strategic selection</div>
+      <div class="mistake-desc">CAT rewards attempting the right questions, not all questions. A student who attempts 14 questions with 90% accuracy beats one who attempts 20 with 60% accuracy every single time.</div>
+    </div>
+  </div>
+
+  <div class="mistake">
+    <div class="mistake-num">06</div>
+    <div>
+      <div class="mistake-title">Skipping weak sections entirely</div>
+      <div class="mistake-desc">Many students completely avoid the section they find hardest. But CAT has a sectional percentile cutoff — even if you score 99.9%ile in QA, you can be rejected if your VARC is below 75%ile. You need all three sections.</div>
+    </div>
+  </div>
+
+  <div class="mistake">
+    <div class="mistake-num">07</div>
+    <div>
+      <div class="mistake-title">No revision system — "I'll revise everything in October"</div>
+      <div class="mistake-desc">By October, you will have forgotten 60–70% of what you learned in March–May if you haven't been revising. The student who revises weekly all year needs far less time in October than the one cramming everything fresh.</div>
+    </div>
+  </div>
+
+  <div class="mistake">
+    <div class="mistake-num">08</div>
+    <div>
+      <div class="mistake-title">Comparing your score to others too early</div>
+      <div class="mistake-desc">Your August mock score is irrelevant in comparison to someone who has been preparing for 18 months. Compare yourself only to your own previous scores.</div>
+    </div>
+  </div>
+
+  <div class="mistake">
+    <div class="mistake-num">09</div>
+    <div>
+      <div class="mistake-title">Not simulating real exam conditions</div>
+      <div class="mistake-desc">Always take mocks at the same time of day as your actual exam slot. Use the same type of scratch paper. Sit at a desk, not on your bed. The physical environment affects performance more than you think.</div>
+    </div>
+  </div>
+
+  <div class="mistake">
+    <div class="mistake-num">10</div>
+    <div>
+      <div class="mistake-title">Burning out in July–August and losing momentum</div>
+      <div class="mistake-desc">This is the most common reason for failure. People go hard for 3 months, burn out, take 2–3 weeks off mid-prep, and never regain the momentum. Sustainable 4-hour days beat unsustainable 10-hour days every time.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 10: SCORE TARGETS ===== -->
+<div class="section" id="s10">
+  <div class="section-label">Section 10</div>
+  <h2 class="section-title">What Score Do You Actually Need?</h2>
+  <p class="lead">Be realistic about your targets — but don't limit yourself either. Here is the honest truth.</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Institute</th><th>Overall %ile</th><th>Section Cutoff</th><th>Difficulty</th></tr>
+      <tr><td>IIM Ahmedabad / Bangalore / Calcutta (ABC)</td><td>99–99.9%ile</td><td>~95%ile each section</td><td>Extremely hard</td></tr>
+      <tr><td>IIM Lucknow / Kozhikode / Indore (LKI)</td><td>97–99%ile</td><td>~90%ile each section</td><td>Very hard</td></tr>
+      <tr><td>IIM Shillong / Rohtak / Ranchi / Udaipur etc.</td><td>90–95%ile</td><td>~80–85%ile</td><td>Hard</td></tr>
+      <tr><td>FMS Delhi / MDI Gurgaon / SPJIMR</td><td>95–99%ile</td><td>~90%ile</td><td>Very hard</td></tr>
+      <tr><td>IIT Bombay / Delhi / Kharagpur (MBAs)</td><td>90–95%ile</td><td>~85%ile</td><td>Hard</td></tr>
+      <tr><td>Good B-schools (TAPMI, FORE, IMT, etc.)</td><td>75–90%ile</td><td>~70–80%ile</td><td>Achievable</td></tr>
+    </table>
+  </div>
+
+  <h3>Realistic Expectations for a Beginner Starting Now</h3>
+  <div class="box success">
+    <div class="box-title">Honest Assessment</div>
+    <p style="font-size:14.5px;color:#085041;margin-bottom:10px;">For a beginner starting with 8 months of preparation (studying 3–4 hours/day consistently), here is a realistic percentile range:</p>
+    <ul style="font-size:14px;">
+      <li><strong>Conservative target:</strong> 85–90%ile (good B-school territory)</li>
+      <li><strong>Realistic target:</strong> 90–95%ile (IIM new batch / IIT MBA territory)</li>
+      <li><strong>Aspirational target:</strong> 97–99%ile (older IIMs) — possible with exceptional execution</li>
+      <li><strong>99%ile+:</strong> Requires exceptional aptitude, full-time preparation, and flawless execution</li>
+    </ul>
+  </div>
+
+  <p>Here is something important: <strong>you are not just competing for CAT score</strong>. IIM selection also includes academic profile, work experience, diversity (gender, state, background), and Writing Ability Test + Personal Interview. A 95%ile with a strong profile can beat a 97%ile with an average one.</p>
+
+  <div class="box accent">
+    <div class="box-title">The Percentile Trap</div>
+    <p style="font-size:14.5px;color:#4a2e00;">CAT percentile is relative — it depends on who else is sitting the exam that year. Roughly 2.5–3 lakh students appear. Getting to 90%ile means outperforming 2.25 lakh students. It is hard, but it is absolutely achievable in 8 months.</p>
+  </div>
+</div>
+
+<!-- ===== SECTION 11: MOTIVATION ===== -->
+<div class="section" id="s11">
+  <div class="section-label">Section 11</div>
+  <h2 class="section-title">Staying Consistent for 8 Months Without Burning Out</h2>
+  <p class="lead">Talent doesn't win CAT. Consistency does. And consistency requires a system, not willpower.</p>
+
+  <h3>Build a System, Not a Resolution</h3>
+  <p>Don't rely on motivation — it runs out. Build your study into your daily routine so it happens automatically. Same time, same place, every day. After 21 days, it becomes a habit that requires less mental energy to maintain.</p>
+
+  <h3>The Progress Visibility Rule</h3>
+  <p>Humans stay motivated when they can see progress. Maintain a simple daily tracker — a Google Sheet or a calendar where you colour each day green (full study), yellow (partial), or red (skipped). Watching 60 green days in a row is a powerful motivator to keep going.</p>
+
+  <h3>Handling Low Mock Scores</h3>
+  <ul>
+    <li><strong>One bad mock ≠ failure.</strong> Toppers regularly score 85%ile in a specific mock and 99%ile on exam day. A bad mock tells you something to fix — treat it as free information.</li>
+    <li>When you score badly, analyse <em>why</em> — was it conceptual, tactical, or emotional? Fix that specific thing, not "everything."</li>
+    <li>Track your 4-mock rolling average, not individual scores. Overall trend matters more than any single result.</li>
+  </ul>
+
+  <h3>Avoiding Burnout</h3>
+  <ul>
+    <li>One rest day per week is non-negotiable after Month 3</li>
+    <li>Physical exercise (even a 20-minute walk) dramatically improves mental focus and recall</li>
+    <li>Take 2–3 day breaks if you feel completely drained — but plan them in advance, don't let them happen accidentally</li>
+    <li>Have a life outside CAT. Friendships, hobbies, and laughter are not distractions — they sustain you for 8 months.</li>
+  </ul>
+
+  <h3>The Community Advantage</h3>
+  <p>Join the <strong>iQuanta Facebook group</strong>, <strong>CAT subreddit (r/CAT)</strong>, or a local study group. People who prepare in communities statistically score higher — they stay accountable, share resources, and support each other through difficult periods.</p>
+
+  <div class="box accent">
+    <div class="box-title">The Only Mindset That Works</div>
+    <p style="font-size:14.5px;color:#4a2e00;">"I will prepare as well as I can, for as long as I have. I control the process. The result will take care of itself." Anxiety about the outcome is wasted energy. Channel it into the next practice session instead.</p>
+  </div>
+</div>
+
+<!-- ===== SECTION 12: 14-DAY PLAN ===== -->
+<div class="section" id="s12">
+  <div class="section-label">Section 12</div>
+  <h2 class="section-title">Your First 14 Days — Start Today</h2>
+  <p class="lead">Stop planning to start. Start today. Here is exactly what to do, day by day.</p>
+
+  <div class="day-card">
+    <div class="day-header"><div class="day-num">Day 1</div><div class="day-focus">Orientation + Baseline Assessment</div></div>
+    <div class="day-body"><ul>
+      <li>Take one free full CAT mock (Cracku or 2IIM free mock) — no preparation, just to see where you are</li>
+      <li>Don't stress about the score. Note it down as your baseline.</li>
+      <li>Identify your strongest and weakest section from this result</li>
+      <li>Buy or download Arun Sharma's QA book (or Nishit Sinha)</li>
+      <li>Bookmark: 2IIM YouTube, Bodhee Prep website, cracku.in</li>
+    </ul></div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><div class="day-num">Day 2</div><div class="day-focus">QA Begins — Percentages</div></div>
+    <div class="day-body"><ul>
+      <li>Watch 2IIM YouTube: "Percentages" playlist (Concepts, 1–2 videos)</li>
+      <li>Solve 20 problems on Percentages from your book (LOD 1 only)</li>
+      <li>Read one editorial from The Hindu opinion section (20 min)</li>
+      <li>Create your Formula Sheet (Google Doc or notebook) — first entry: Percentage formulas</li>
+    </ul></div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><div class="day-num">Day 3</div><div class="day-focus">QA — Ratios & Averages | DILR Intro</div></div>
+    <div class="day-body"><ul>
+      <li>QA: Ratios & Proportions — 15 problems. Averages — 10 problems</li>
+      <li>DILR: Watch one Cracku DILR walkthrough video on basic table sets</li>
+      <li>Solve 1 simple DI set (table-based) from PYQ</li>
+      <li>Read one editorial. Write a 2-sentence summary in your own words.</li>
+    </ul></div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><div class="day-num">Day 4</div><div class="day-focus">QA — Profit & Loss | VARC Intro</div></div>
+    <div class="day-body"><ul>
+      <li>QA: Profit & Loss concepts + 20 problems</li>
+      <li>VARC: Read Bodhee Prep article on "How to approach RC in CAT"</li>
+      <li>Do your first timed RC passage from Bodhee Prep (set 8-minute timer)</li>
+      <li>Attempt 5 Para-jumble questions (Bodhee Prep free exercises)</li>
+    </ul></div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><div class="day-num">Day 5</div><div class="day-focus">Mixed Practice + First Revision</div></div>
+    <div class="day-body"><ul>
+      <li>QA: Revise Percentages + Ratios + Averages + Profit/Loss — solve 5 mixed problems each</li>
+      <li>DILR: 1 bar chart DI set (CAT 2019 or 2020 PYQ)</li>
+      <li>VARC: 1 RC passage, 5 Para-jumbles</li>
+      <li>Update Formula Sheet with all formulas covered so far</li>
+    </ul></div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><div class="day-num">Day 6</div><div class="day-focus">QA — Time-Speed-Distance</div></div>
+    <div class="day-body"><ul>
+      <li>QA: TSD concepts (relative speed, trains, boats, races) + 25 problems</li>
+      <li>Read 1 editorial. This time, identify: what is the author's main argument?</li>
+      <li>DILR: Basic seating arrangement — 1 set</li>
+    </ul></div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><div class="day-num">Day 7</div><div class="day-focus">Rest + Light Review</div></div>
+    <div class="day-body"><ul>
+      <li>Take a break from heavy study — rest your brain</li>
+      <li>Light review only: re-read your Formula Sheet (15 min)</li>
+      <li>Read one long-form article from The Economist or Aeon for pleasure</li>
+      <li>Plan next week's study — what topics, what schedule</li>
+    </ul></div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><div class="day-num">Days 8–10</div><div class="day-focus">QA: Time & Work + SI/CI | VARC: Building the Habit</div></div>
+    <div class="day-body"><ul>
+      <li>QA: Time & Work (work efficiency, pipes & cisterns) — 25 problems over 2 days</li>
+      <li>QA: Simple & Compound Interest — 20 problems</li>
+      <li>VARC: 2 RC passages per day now. Focus on reading the passage first before looking at questions.</li>
+      <li>DILR: 2 sets per day — try one DI (pie chart) and one LR (blood relations)</li>
+    </ul></div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><div class="day-num">Days 11–13</div><div class="day-focus">QA: Number System | DILR: Logical Sets</div></div>
+    <div class="day-body"><ul>
+      <li>QA: Number System — divisibility rules, LCM/HCF, finding remainders — 30 problems over 3 days</li>
+      <li>DILR: Seating arrangement advanced (circular + linear), basic scheduling puzzles</li>
+      <li>VARC: 2 RC passages/day + 10 Para-jumbles/day (maintain this habit now)</li>
+      <li>Create your <strong>Error Log</strong> — note every wrong answer with the reason why</li>
+    </ul></div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><div class="day-num">Day 14</div><div class="day-focus">First 2-Week Assessment</div></div>
+    <div class="day-body"><ul>
+      <li>Take a free <strong>sectional test</strong> — QA only (30 questions, 40 minutes) on Cracku or Testfunda</li>
+      <li>Analyse it: how many correct, wrong, left? What topics gave you trouble?</li>
+      <li>Write a brief note: "What have I learned in 2 weeks? What needs more work?"</li>
+      <li>Plan Month 2 (April) topics based on this self-review</li>
+      <li>Celebrate making it 14 days. Seriously — this is the hardest part. Most people don't even start.</li>
+    </ul></div>
+  </div>
+
+  <div class="box success">
+    <div class="box-title">You Made It Through Week 1–2</div>
+    <p style="font-size:14.5px;color:#085041;">If you've followed this plan for 14 days, you've already built a habit that 80% of CAT aspirants never manage to sustain. The first 2 weeks are the hardest. After this, the daily study becomes part of who you are — not something you force yourself to do. Keep going.</p>
+  </div>
+</div>
+
+</div><!-- end .page -->
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  CAT 2026 Preparation Guide &nbsp;·&nbsp; Exam Date: Last Sunday of November 2026 (Expected: Nov 29, 2026) &nbsp;·&nbsp; 8 Months. 3 Sections. One Shot.
+</div>
+
+</body>
+</html>
